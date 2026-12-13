@@ -65,9 +65,7 @@ const Details = memo(function Details({ play }: { play: boolean }) {
       {/* 1. Branding */}
       <motion.div {...fadeUp(play, 0)}>
         <p className="font-display text-[clamp(1.6rem,min(2.45vw,4.6svh),2.8rem)] font-bold leading-none tracking-[-0.03em]">
-          {brand.name.slice(0, brand.accentIndex)}
-          <span className="text-[#00e676]">{brand.name[brand.accentIndex]}</span>
-          {brand.name.slice(brand.accentIndex + 1)}
+          {brand.name}
           <sup className="ml-0.5 align-super text-[0.4em] font-semibold">&reg;</sup>
         </p>
         <p className="mt-[clamp(0.6rem,2svh,1.4rem)] max-w-[25rem] text-[clamp(0.9rem,min(1.2vw,2.3svh),1.25rem)] leading-[1.5] text-white/65">

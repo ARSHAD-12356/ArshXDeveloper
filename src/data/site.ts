@@ -74,8 +74,7 @@ export const profile = {
 
 /** Full-screen brand card shown right after the loader. */
 export const brand = {
-  name: "ARSHXCODER",
-  accentIndex: 4,
+  name: "MD ARSHAD RAZA",
   subtitle: "FULL STACK DEVELOPER",
   portrait: "/images/portrait-hd.webp",
 } as const;

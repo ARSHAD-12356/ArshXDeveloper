@@ -31,6 +31,9 @@ const SUBTITLE_GAP = 0.545;
 const CAP_HEIGHT = 0.7;
 const CAP_CENTER_OFFSET = 0.05;
 
+/** Letters are inline-blocks, where a plain space would collapse to nothing. */
+const glyph = (char: string) => (char === " " ? " " : char);
+
 /**
  * Full-screen brand card shown right after the loader. It plays its entrance once, then every
  * further change is tied directly to scroll: the title makes room and the portrait rises into it.
@@ -140,22 +143,12 @@ export function BrandReveal({ reveal, coverProgress }: BrandRevealProps) {
                 {brand.name.split("").map((char, i) => (
                   <motion.span
                     key={i}
-                    className={i === brand.accentIndex ? "brand-letter brand-letter-x" : "brand-letter"}
+                    className="brand-letter"
                     initial={{ opacity: 0, y: 44 }}
                     animate={ready ? { opacity: 1, y: 0 } : undefined}
                     transition={{ duration: 1.2, ease: EASE_OUT_EXPO, delay: 0.25 + i * 0.035 }}
                   >
-                    {i === brand.accentIndex && (
-                      <motion.span
-                        className="brand-x-glow"
-                        initial={{ opacity: 0 }}
-                        animate={ready ? { opacity: [0, 0.8, 0.28] } : undefined}
-                        transition={{ duration: 2.2, ease: "easeInOut", delay: 0.8, times: [0, 0.55, 1] }}
-                      >
-                        {char}
-                      </motion.span>
-                    )}
-                    {char}
+                    {glyph(char)}
                   </motion.span>
                 ))}
                 <motion.span
@@ -205,9 +198,7 @@ export function BrandReveal({ reveal, coverProgress }: BrandRevealProps) {
               >
                 <div className="brand-reflection-text">
                   {brand.name.split("").map((char, i) => (
-                    <span key={i} className={i === brand.accentIndex ? "brand-reflection-x" : undefined}>
-                      {char}
-                    </span>
+                    <span key={i}>{glyph(char)}</span>
                   ))}
                 </div>
               </motion.div>

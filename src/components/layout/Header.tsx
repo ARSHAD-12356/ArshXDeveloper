@@ -174,9 +174,7 @@ export function Header() {
             className="font-display text-[1rem] font-extrabold uppercase tracking-tight min-[375px]:text-[1.15rem] sm:text-2xl md:text-[1.75rem]"
           >
             <span className="block leading-none">
-              {brand.name.slice(0, brand.accentIndex)}
-              <span className="text-[#00d879]">{brand.name[brand.accentIndex]}</span>
-              {brand.name.slice(brand.accentIndex + 1)}
+              {brand.name}
               <sup className="ml-0.5 text-[0.45em] font-semibold">&reg;</sup>
             </span>
             <AnimatePresence>
@@ -206,8 +204,8 @@ export function Header() {
               className={
                 introLook
                   ? // Phones have no room to center it, so here it sits between the logo and the menu.
-                    "theme-light hidden min-[430px]:flex sm:absolute sm:left-1/2 sm:-translate-x-1/2"
-                  : "absolute left-1/2 hidden -translate-x-1/2 sm:flex"
+                    "theme-light hidden min-[540px]:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+                  : "hidden sm:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2"
               }
             >
               <AvailabilityBadge light={introLook} />
