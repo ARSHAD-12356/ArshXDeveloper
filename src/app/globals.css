@@ -673,6 +673,9 @@ html.theme-transition *::after {
 }
 @media (max-aspect-ratio: 1/1) {
   .brand-reveal { --u: calc(100vw / 1290); }
+  /* The full name is about 5.2em wide, so on narrow screens it is sized to leave a margin either side. */
+  .brand-reveal .brand-title,
+  .brand-reveal .brand-reflection-text { font-size: calc(220 * var(--u)); }
 }
 /* Brand card in dark mode: same composition, night colours */
 [data-theme="dark"] .brand-reveal { background: #0b0d0c; }
