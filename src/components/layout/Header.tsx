@@ -1,11 +1,10 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { brand, profile } from "@/data/site";
-import { clearProjectReturn } from "@/lib/projectReturn";
+import { profile } from "@/data/site";
 import { cn, EASE_OUT_EXPO } from "@/lib/utils";
 import { useSiteReady } from "@/components/providers/Preloader";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
@@ -41,7 +40,6 @@ export function Header() {
   const [dock, setDock] = useState<HTMLElement | null>(null);
   const { theme } = useTheme();
   const { scrollY } = useScroll();
-  const router = useRouter();
   const onHome = usePathname() === "/";
 
   const isMenuVisible = open || menuClosing;
@@ -157,26 +155,9 @@ export function Header() {
       )}
     >
       <div className="container-x relative flex h-[var(--header-h)] items-center justify-between gap-2 sm:gap-6">
-        {/* Brand Logo: fades smoothly when menu overlay opens */}
+        {/* Section label on the left; fades when the menu overlay opens */}
         <div className={cn("transition-opacity duration-400", isMenuVisible ? "opacity-0 pointer-events-none" : "opacity-100")}>
-          <a
-            href={onHome ? "#top" : "/"}
-            onClick={
-              onHome
-                ? undefined
-                : (e) => {
-                    e.preventDefault();
-                    clearProjectReturn();
-                    router.push("/");
-                  }
-            }
-            aria-label={`${profile.name} - back to top`}
-            className="font-display text-[1rem] font-extrabold uppercase tracking-tight min-[375px]:text-[1.15rem] sm:text-2xl md:text-[1.75rem]"
-          >
-            <span className="block leading-none">
-              {brand.name}
-              <sup className="ml-0.5 text-[0.45em] font-semibold">&reg;</sup>
-            </span>
+          <div>
             <AnimatePresence>
               {label && (
                 <motion.span
@@ -191,7 +172,7 @@ export function Header() {
                 </motion.span>
               )}
             </AnimatePresence>
-          </a>
+          </div>
         </div>
 
         <AnimatePresence>
@@ -203,9 +184,9 @@ export function Header() {
               transition={{ duration: 0.35, ease: "easeOut" }}
               className={
                 introLook
-                  ? // Phones have no room to center it, so here it sits between the logo and the menu.
-                    "theme-light hidden min-[540px]:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2"
-                  : "hidden sm:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+                  ? // Phones have no room to center it, so here it sits just left of the menu.
+                    "theme-light hidden min-[430px]:flex sm:absolute sm:left-1/2 sm:-translate-x-1/2"
+                  : "absolute left-1/2 hidden -translate-x-1/2 sm:flex"
               }
             >
               <AvailabilityBadge light={introLook} />
